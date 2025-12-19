@@ -123,10 +123,10 @@ export default function Pet() {
 
                     <div className="pet-status-block">
                         <div className="lifetime-badge">
-                            <span>⏳</span> {goleminoData.lifetime_days} Días de Guardián
+                            {goleminoData.lifetime_days} Días de Guardián
                         </div>
                         <button className="ar-toggle" onClick={() => setArMode(!arMode)}>
-                            {arMode ? '🔲 3D' : '📷 AR'}
+                            {arMode ? '3D' : 'AR'}
                         </button>
 
                         {/* Organic Health Bar */}

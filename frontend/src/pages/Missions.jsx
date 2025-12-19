@@ -192,10 +192,10 @@ export default function Missions() {
                     {isCompleted ? (
                         <button className="btn btn-success" disabled>✓ ¡Misión Completada!</button>
                     ) : todayChecked ? (
-                        <button className="btn btn-secondary" disabled>✅ Progreso de hoy registrado</button>
+                        <button className="btn btn-secondary" disabled> Progreso de hoy registrado</button>
                     ) : (
                         <button className="btn btn-primary" onClick={() => handleCheckInMission(mission.id)}>
-                            📝 Registrar día
+                             Registrar día
                         </button>
                     )}
                 </div>
@@ -210,11 +210,11 @@ export default function Missions() {
         const isWeekly = mission.mission_type === 'weekly';
 
         // Type Display
-        const missionTypeLabel = mission.type === 'educational' ? '🧠 Educativa' : '⚡ Acción Real';
+        const missionTypeLabel = mission.type === 'educational' ? 'Educativa' : 'Acción Real';
 
         return (
             <div key={mission.id} className={`mission-card card ${mission.is_mandatory ? 'mandatory' : ''} ${isCompleted ? 'completed' : ''}`}>
-                {mission.is_mandatory && <div className="mandatory-badge">👑 Misión Obligatoria</div>}
+                {mission.is_mandatory && <div className="mandatory-badge">Misión Obligatoria</div>}
 
                 <div className="card-header-row">
                     <div className="card-header-badge" style={{ backgroundColor: mission.category_color }}>
@@ -232,7 +232,7 @@ export default function Missions() {
                         {renderBenefits(mission.direct_benefits)}
 
                         <div className={`urgency-timer ${urgencyClass}`}>
-                            🕐 Expira en: {getTimeRemaining(expirationTime)}
+                            Expira en: {getTimeRemaining(expirationTime)}
                         </div>
                     </div>
 
@@ -240,6 +240,11 @@ export default function Missions() {
                         <div className="rewards-box">
                             <div className="reward-pill xp">✨ {mission.xp_reward} XP</div>
                             <div className="reward-pill coins"><img src="/assets/brotos_coin.png" alt="Brotos" style={{ width: '14px', height: '14px', verticalAlign: 'middle', marginRight: '4px' }} /> {mission.coins_reward}</div>
+                            {mission.co2_impact > 0 && (
+                                <div className="reward-pill co2" title="Impacto evitado">
+                                    🌍 {mission.co2_impact} kg CO2e
+                                </div>
+                            )}
                         </div>
 
                         <div className="difficulty-indicator">
@@ -294,7 +299,7 @@ export default function Missions() {
                 <div className="reward-notification-overlay">
                     <div className="reward-notification-card slide-in-top">
                         <button className="close-notification-btn" onClick={() => setShowReward(null)}>✕</button>
-                        <h2>🎉 ¡Misión Completada!</h2>
+                        <h2> ¡Misión Completada!</h2>
                         <div className="reward-items-row">
                             <div className="reward-item-pill">
                                 <span className="reward-icon">✨</span>
@@ -315,13 +320,13 @@ export default function Missions() {
                         className={`tab-btn ${activeTab === 'daily' ? 'active' : ''}`}
                         onClick={() => setActiveTab('daily')}
                     >
-                        ☀️ Misiones Diarias
+                        Misiones Diarias
                     </button>
                     <button
                         className={`tab-btn ${activeTab === 'weekly' ? 'active' : ''}`}
                         onClick={() => setActiveTab('weekly')}
                     >
-                        📅 Misiones Semanales
+                        Misiones Semanales
                     </button>
                 </div>
 
@@ -330,7 +335,7 @@ export default function Missions() {
                         {/* Section 1: Active Missions (Mandatory + Accepted) */}
                         <section className="active-section">
                             <div className="section-header-row">
-                                <h2>⚔️ MISIONES DIARIAS</h2>
+                                <h2> MISIONES DIARIAS</h2>
                                 <span className="count-badge">
                                     {userActiveMissions.filter(m => m.status !== 'completed').length} pendientes
                                 </span>
@@ -367,7 +372,7 @@ export default function Missions() {
 
                         {/* Section 3: Available Pool */}
                         <section className="pool-section">
-                            <h2>➕ Pool de Misiones Opcionales</h2>
+                            <h2>Pool de Misiones Opcionales</h2>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <p className="section-subtitle" style={{ margin: 0 }}>Elige hasta 3 misiones extra para ganar más recompensas hoy.</p>
                                 <button
@@ -387,7 +392,7 @@ export default function Missions() {
                 ) : (
                     <div className="weekly-view fade-in">
                         <section className="pool-section">
-                            <h2>📅 Retos de la Semana</h2>
+                            <h2>Retos de la Semana</h2>
                             <p className="section-subtitle">Objetivos de alto impacto. Tienes 7 días para completarlos (Acciones sostenidas).</p>
                             <div className="missions-grid">
                                 {weeklyData.pool.map(mission => renderMissionCard(mission))}

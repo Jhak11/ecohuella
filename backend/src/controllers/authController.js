@@ -72,6 +72,7 @@ export async function register(req, res) {
     }
 }
 
+
 // Login user
 export async function login(req, res) {
     try {

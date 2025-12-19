@@ -9,15 +9,16 @@ export async function getGoleminoStatus(req, res) {
 
         const profile = db.prepare(`
             SELECT 
-                golemino_phase,
-                golemino_health,
-                golemino_status,
-                last_golemino_interaction,
-                golemino_fed_count,
-                coins,
-                created_at
-            FROM user_profile
-            WHERE user_id = ?
+                up.golemino_phase,
+                up.golemino_health,
+                up.golemino_status,
+                up.last_golemino_interaction,
+                up.golemino_fed_count,
+                up.coins,
+                u.created_at
+            FROM user_profile up
+            JOIN users u ON up.user_id = u.id
+            WHERE up.user_id = ?
         `).get(userId);
 
         if (!profile) {
@@ -32,10 +33,14 @@ export async function getGoleminoStatus(req, res) {
         else if (profile.golemino_health >= 20) healthLabel = 'Malo';
         else healthLabel = 'Crítico';
 
-        // Calculate lifetime days
-        const createdAt = new Date(profile.created_at);
-        const now = new Date();
-        const lifetime_days = Math.floor((now - createdAt) / (1000 * 60 * 60 * 24));
+        // Calculate lifetime days - ensure it's never negative
+        let lifetime_days = 0;
+        if (profile.created_at) {
+            const createdAt = new Date(profile.created_at);
+            const now = new Date();
+            const daysDiff = Math.floor((now - createdAt) / (1000 * 60 * 60 * 24));
+            lifetime_days = Math.max(0, daysDiff); // Ensure non-negative
+        }
 
         // Calculate next evolution progress
         const evolutionCosts = { baby: 500, young: 1500, titan: null };
@@ -47,7 +52,12 @@ export async function getGoleminoStatus(req, res) {
         }
 
         res.json({
-            ...profile,
+            golemino_phase: profile.golemino_phase,
+            golemino_health: profile.golemino_health,
+            golemino_status: profile.golemino_status,
+            last_golemino_interaction: profile.last_golemino_interaction,
+            golemino_fed_count: profile.golemino_fed_count,
+            coins: profile.coins,
             healthLabel,
             canEvolve: canEvolveToNextPhase(profile.golemino_phase, profile.coins),
             lifetime_days,

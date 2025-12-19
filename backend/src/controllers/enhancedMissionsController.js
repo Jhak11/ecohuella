@@ -220,7 +220,12 @@ export async function incrementMissionProgress(req, res) {
         const { missionId } = req.params;
 
         const mission = db.prepare(`
-            SELECT um.*, c.duration_days 
+            SELECT um.*, 
+                   c.duration_days,
+                   c.xp_reward, 
+                   c.coins_reward, 
+                   c.co2_impact, 
+                   c.category_id
             FROM user_missions um
             JOIN challenges c ON um.challenge_id = c.id
             WHERE um.id = ? AND um.user_id = ? AND um.status = 'active'
@@ -257,17 +262,15 @@ export async function incrementMissionProgress(req, res) {
         if (newProgress >= target) {
             // Auto complete if progress target reached
             completed = true;
-            // Call internal completion logic re-using the code would be better, but for now let's return a flag
-            // Actually, let's just complete it here logic to keep it simple or redirect
-            // Reuse logic is best but we need response. Let's rely on frontend calling complete or handle it here
-            // Handling here is better UX for auto-completion upon last check-in
+            rewards = completeMissionLogic(userId, mission);
         }
 
         res.json({
-            message: 'Progreso registrado',
+            message: completed ? '¡Misión completada!' : 'Progreso registrado',
             progress: newProgress,
             target: target,
-            completed: completed
+            completed: completed,
+            rewards: rewards
         });
 
     } catch (error) {
@@ -277,7 +280,59 @@ export async function incrementMissionProgress(req, res) {
 }
 
 /**
- * Complete a mission
+ * Helper to process mission completion logic
+ */
+function completeMissionLogic(userId, mission) {
+    // Update mission status
+    db.prepare(`
+      UPDATE user_missions 
+      SET status = 'completed', 
+          completed_at = CURRENT_TIMESTAMP,
+          xp_earned = ?,
+          coins_earned = ?
+      WHERE id = ?
+    `).run(mission.xp_reward, mission.coins_reward, mission.id);
+
+    // Add to mission history
+    db.prepare(`
+      INSERT INTO mission_history (user_id, challenge_id, completed_at, xp_earned, coins_earned, co2_saved)
+      VALUES (?, ?, CURRENT_TIMESTAMP, ?, ?, ?)
+    `).run(userId, mission.challenge_id, mission.xp_reward, mission.coins_reward, mission.co2_impact);
+
+    // Update user profile stats
+    db.prepare(`
+      UPDATE user_profile 
+      SET total_missions_completed = total_missions_completed + 1,
+          updated_at = CURRENT_TIMESTAMP
+      WHERE user_id = ?
+    `).run(userId);
+
+    // Update user preferences
+    assignmentService.updatePreferencesAfterCompletion(userId, mission.category_id);
+
+    // Grant rewards
+    const xpResult = gamificationService.addExperience(userId, mission.xp_reward, 'mission');
+    gamificationService.addCoins(userId, mission.coins_reward, 'mission');
+
+    // Update streak, rank, badges
+    const newStreak = gamificationService.updateStreak(userId);
+    const newRank = gamificationService.updateUserRank(userId);
+    const newBadges = gamificationService.checkAndUnlockBadges(userId);
+
+    return {
+        xp: mission.xp_reward,
+        coins: mission.coins_reward,
+        co2_saved: mission.co2_impact,
+        leveledUp: xpResult.leveledUp,
+        newLevel: xpResult.newLevel,
+        newStreak,
+        newRank,
+        newBadges
+    };
+}
+
+/**
+ * Complete a mission (Manual trigger)
  */
 export async function completeMission(req, res) {
     try {
@@ -296,58 +351,11 @@ export async function completeMission(req, res) {
             return res.status(404).json({ error: 'Misión no encontrada o ya completada' });
         }
 
-        // Update mission status
-        db.prepare(`
-      UPDATE user_missions 
-      SET status = 'completed', 
-          completed_at = CURRENT_TIMESTAMP,
-          xp_earned = ?,
-          coins_earned = ?
-      WHERE id = ?
-    `).run(mission.xp_reward, mission.coins_reward, missionId);
-
-        // Add to mission history
-        db.prepare(`
-      INSERT INTO mission_history (user_id, challenge_id, completed_at, xp_earned, coins_earned, co2_saved)
-      VALUES (?, ?, CURRENT_TIMESTAMP, ?, ?, ?)
-    `).run(userId, mission.challenge_id, mission.xp_reward, mission.coins_reward, mission.co2_impact);
-
-        // Update user profile stats
-        db.prepare(`
-      UPDATE user_profile 
-      SET total_missions_completed = total_missions_completed + 1,
-          updated_at = CURRENT_TIMESTAMP
-      WHERE user_id = ?
-    `).run(userId);
-
-        // Update user preferences
-        assignmentService.updatePreferencesAfterCompletion(userId, mission.category_id);
-
-        // Grant rewards
-        const xpResult = gamificationService.addExperience(userId, mission.xp_reward, 'mission');
-        gamificationService.addCoins(userId, mission.coins_reward, 'mission');
-
-        // Update streak
-        const newStreak = gamificationService.updateStreak(userId);
-
-        // Update rank
-        const newRank = gamificationService.updateUserRank(userId);
-
-        // Check for new badges
-        const newBadges = gamificationService.checkAndUnlockBadges(userId);
+        const rewards = completeMissionLogic(userId, mission);
 
         res.json({
             message: '¡Misión completada!',
-            rewards: {
-                xp: mission.xp_reward,
-                coins: mission.coins_reward,
-                co2_saved: mission.co2_impact,
-                leveledUp: xpResult.leveledUp,
-                newLevel: xpResult.newLevel,
-                newStreak,
-                newRank,
-                newBadges
-            }
+            rewards
         });
     } catch (error) {
         console.error('Complete mission error:', error);

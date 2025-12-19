@@ -63,7 +63,7 @@ export default function Results() {
     // Persistent Info Panel Component
     const InfoPanel = () => (
         <div className="intro-text sticky-info">
-            <h1>🌍 Tu Huella de Carbono</h1>
+            <h1>Tu Huella de Carbono</h1>
             <h2>¿Qué es y por qué importa?</h2>
             <p>
                 La huella de carbono representa la cantidad total de gases de efecto invernadero (incluidos el dióxido de carbono y el metano)
@@ -112,7 +112,7 @@ export default function Results() {
         return (
             <div className="analysis-content fade-in">
                 <div className="results-header text-center mb-3">
-                    <h2>📊 Análisis de tu Huella</h2>
+                    <h2>Análisis de tu Huella</h2>
                     <p>Resultados detallados y comparativas</p>
                 </div>
 
@@ -120,7 +120,7 @@ export default function Results() {
                 <div className="result-hero-section card mb-3">
                     <div className="hero-grid">
                         <div className="total-display">
-                            <div className="total-icon-large">🌍</div>
+                            <div className="total-icon-large"></div>
                             <div className="total-number">
                                 {results.total.toLocaleString()}
                                 <span className="unit">kg CO₂e</span>
@@ -132,14 +132,14 @@ export default function Results() {
 
                             <div className="comparison-row">
                                 <div className="comp-item">
-                                    <span className="comp-label">Promedio Perú 🇵🇪</span>
+                                    <span className="comp-label">Promedio Perú</span>
                                     <span className="comp-val">{PERU_AVERAGE.toLocaleString()} kg</span>
                                     <span className={`comp-tag ${vsPeru > 0 ? 'bad' : 'good'}`}>
                                         {vsPeru > 0 ? `+${vsPeru.toFixed(0)}%` : `${vsPeru.toFixed(0)}%`}
                                     </span>
                                 </div>
                                 <div className="comp-item">
-                                    <span className="comp-label">Promedio Mundial 🌎</span>
+                                    <span className="comp-label">Promedio Mundial</span>
                                     <span className="comp-val">{WORLD_AVERAGE.toLocaleString()} kg</span>
                                     <span className={`comp-tag ${vsWorld > 0 ? 'bad' : 'good'}`}>
                                         {vsWorld > 0 ? `+${vsWorld.toFixed(0)}%` : `${vsWorld.toFixed(0)}%`}
@@ -152,7 +152,7 @@ export default function Results() {
 
                 {/* Detailed Breakdown */}
                 <div className="breakdown-section mb-3">
-                    <h2 className="mb-2">🧩 Desglose por Categoría</h2>
+                    <h2 className="mb-2">Desglose por Categoría</h2>
                     <div className="categories-grid">
                         {categories.map(category => {
                             const value = results[category.key];
@@ -185,19 +185,19 @@ export default function Results() {
 
                 {/* Recommendations */}
                 <div className="recommendations-section card mb-3">
-                    <h2>💡 Recomendaciones Personalizadas</h2>
+                    <h2>Recomendaciones Personalizadas</h2>
                     <ul className="recommendations-list">
-                        {results.transport > 1000 && <li>🚴 Usa transporte público o bicicleta para reducir tus {results.transport}kg de emisiones por transporte.</li>}
-                        {results.energy > 800 && <li>💡 Desconecta aparatos en standby. Tu consumo energético ({results.energy}kg) es considerable.</li>}
-                        {results.food > 1500 && <li>🥗 Intenta 'Lunes sin carne'. Tu dieta genera {results.food}kg de CO₂.</li>}
-                        {results.waste > 400 && <li>♻️ Composta tus residuos orgánicos. {results.waste}kg de residuos pueden reducirse.</li>}
-                        {results.total < 3000 && <li>🌟 ¡Sigue así! Comparte tus hábitos sostenibles con amigos.</li>}
+                        {results.transport > 1000 && <li>Usa transporte público o bicicleta para reducir tus {results.transport}kg de emisiones por transporte.</li>}
+                        {results.energy > 800 && <li>Desconecta aparatos en standby. Tu consumo energético ({results.energy}kg) es considerable.</li>}
+                        {results.food > 1500 && <li>Intenta 'Lunes sin carne'. Tu dieta genera {results.food}kg de CO₂.</li>}
+                        {results.waste > 400 && <li>Composta tus residuos orgánicos. {results.waste}kg de residuos pueden reducirse.</li>}
+                        {results.total < 3000 && <li>¡Sigue así! Comparte tus hábitos sostenibles con amigos.</li>}
                     </ul>
                 </div>
 
                 <div className="actions-section text-center">
                     <button className="btn btn-secondary" onClick={() => navigate('/questionnaire')}>
-                        🔄 Recalcular Huella
+                        Recalcular Huella
                     </button>
                 </div>
             </div>
@@ -217,7 +217,7 @@ export default function Results() {
                     {!result ? (
                         <div className="intro-action-container">
                             <div className="action-card card">
-                                <div className="action-icon">📊</div>
+                                <div className="action-icon"></div>
                                 <h3>¡Descubre tu Impacto!</h3>
                                 <p>Realiza nuestro cuestionario rápido para calcular tu huella ambiental detallada.</p>
                                 <button className="btn btn-primary btn-large" onClick={() => navigate('/questionnaire')}>

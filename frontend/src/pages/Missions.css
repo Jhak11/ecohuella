@@ -119,24 +119,24 @@
 
 /* Mission Card */
 .mission-card {
-    background: rgba(20, 30, 40, 0.6);
+    background: rgba(20, 30, 40, 0.7);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: var(--radius-md);
     padding: 0;
-    /* Clear default padding */
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
     position: relative;
     display: flex;
     flex-direction: column;
-    overflow: visible;
-    /* Allow badge to pop out */
-    margin-top: 10px;
-    /* Space for the badge */
+    overflow: hidden;
+    /* Changed from visible to hidden to contain child overflows */
+    height: 100%;
+    /* Ensure it fills grid cell height */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .mission-card:hover {
-    transform: translateY(-8px) scale(1.02);
+    transform: translateY(-5px);
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
     border-color: rgba(255, 255, 255, 0.3);
 }
@@ -158,7 +158,7 @@
 }
 
 .mandatory-badge {
-    background: rgba(255, 215, 0, 0.1);
+    background: rgba(255, 215, 0, 0.15);
     color: var(--color-gold);
     font-family: var(--font-display);
     font-weight: 800;
@@ -169,6 +169,7 @@
     border-bottom: 1px solid var(--color-gold);
     letter-spacing: 1px;
     width: 100%;
+    z-index: 2;
 }
 
 /* Card Header */
@@ -178,7 +179,8 @@
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.03);
+    min-height: 50px;
 }
 
 .card-header-badge {
@@ -190,8 +192,8 @@
     font-size: 0.75rem;
     font-weight: 700;
     color: var(--text-dark);
-    /* Contrast */
     text-transform: uppercase;
+    flex-shrink: 0;
 }
 
 .mission-type-badge {
@@ -201,6 +203,8 @@
     border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--text-secondary);
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 /* Card Body */
@@ -208,6 +212,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
+    justify-content: space-between;
 }
 
 .mission-main {
@@ -218,14 +223,15 @@
 .mission-main h3 {
     font-size: 1.25rem;
     color: var(--color-white);
-    margin-bottom: var(--spacing-xs);
-    line-height: 1.3;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.4;
 }
 
 .mission-main p {
     font-size: 0.95rem;
     color: var(--text-secondary);
     margin-bottom: var(--spacing-md);
+    line-height: 1.5;
 }
 
 /* Benefits */
@@ -261,18 +267,20 @@
 
 /* Footer / Sidebar */
 .mission-sidebar {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.2);
     padding: var(--spacing-md);
     border-top: 1px solid rgba(255, 255, 255, 0.05);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-sm);
+    margin-top: auto;
 }
 
 .rewards-box {
     display: flex;
     gap: var(--spacing-sm);
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 .reward-pill {
@@ -284,6 +292,8 @@
     display: flex;
     align-items: center;
     gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .reward-pill.xp {
@@ -296,6 +306,13 @@
     background: rgba(255, 215, 0, 0.1);
     color: var(--color-gold);
     border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.reward-pill.co2 {
+    background: rgba(124, 252, 0, 0.1);
+    color: #7cfc00;
+    /* LawnGreen */
+    border: 1px solid rgba(124, 252, 0, 0.3);
 }
 
 .difficulty-indicator {

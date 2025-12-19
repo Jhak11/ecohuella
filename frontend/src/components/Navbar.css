@@ -149,25 +149,28 @@
     font-size: 0.9rem;
 }
 
-.btn-logout-icon {
-    background: rgba(255, 59, 92, 0.1);
-    border: 1px solid rgba(255, 59, 92, 0.3);
+.btn-logout {
+    background: linear-gradient(135deg, rgba(255, 59, 92, 0.15), rgba(255, 59, 92, 0.05));
+    border: 1px solid rgba(255, 59, 92, 0.4);
     color: var(--color-alert);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 10px 24px;
+    border-radius: var(--radius-full);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(255, 59, 92, 0.1);
 }
 
-.btn-logout-icon:hover {
-    background: var(--color-alert);
+.btn-logout:hover {
+    background: linear-gradient(135deg, var(--color-alert), rgba(255, 59, 92, 0.9));
     color: var(--color-white);
-    box-shadow: 0 0 15px rgba(255, 59, 92, 0.4);
+    border-color: var(--color-alert);
+    box-shadow: 0 4px 15px rgba(255, 59, 92, 0.4);
+    transform: translateY(-2px);
 }
 
 /* Mobile Toggle */

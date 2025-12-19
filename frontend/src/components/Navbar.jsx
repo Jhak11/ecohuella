@@ -45,18 +45,14 @@ export default function Navbar() {
                         Mi Huella
                     </NavLink>
                     <NavLink to="/pet" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
-                        🐾 Mi Mascota
+                        Mi Mascota
                     </NavLink>
                 </div>
 
                 {/* User/Logout Desktop */}
                 <div className="navbar-user desktop-only">
-                    <div className="user-pill" onClick={() => navigate('/profile')}>
-                        <span className="user-avatar-small">{user?.avatar || '👤'}</span>
-                        <span className="user-name-small">{user?.name}</span>
-                    </div>
-                    <button className="btn-logout-icon" onClick={handleLogout} title="Cerrar Sesión">
-                        🚪
+                    <button className="btn-logout" onClick={handleLogout}>
+                        Cerrar Sesión
                     </button>
                 </div>
 
@@ -85,7 +81,7 @@ export default function Navbar() {
                             Mi Huella
                         </NavLink>
                         <NavLink to="/pet" onClick={() => setIsOpen(false)} className={({ isActive }) => isActive ? "drawer-item active" : "drawer-item"}>
-                            🐾 Mi Mascota
+                            Mi Mascota
                         </NavLink>
                     </div>
 

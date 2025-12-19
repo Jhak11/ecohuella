@@ -2,16 +2,15 @@ export const TOPICS = [
     {
         id: 'carbon_footprint_101',
         title: 'Huella de Carbono Personal',
-        icon: '🌱',
         description: 'Todo deja una huella, incluso lo invisible. Entiende tu impacto.',
         slides: [
             {
                 id: 'welcome',
-                title: '🌍 Todo deja una huella',
+                title: ' Todo deja una huella',
                 subtitle: 'incluso lo que parece invisible',
                 text: 'No necesitas ser una fábrica ni manejar un camión gigante para generar impacto ambiental.\nCada acción cotidiana —desde prender una luz hasta pedir comida— deja una huella que casi nunca vemos, pero que sí existe.',
                 subtext: 'Aquí no vas a encontrar sermones ni reglas imposibles.\nSolo información clara para entender mejor cómo funciona tu impacto diario.',
-                buttonText: '👉 Empezar a explorar',
+                buttonText: ' Empezar a explorar',
                 type: 'intro'
             },
             {
@@ -27,10 +26,10 @@ export const TOPICS = [
                 title: 'Tu huella se construye poco a poco',
                 text: 'No hay una sola acción que defina tu impacto ambiental. La huella personal es la suma de muchos hábitos que repetimos día tras día.',
                 list: [
-                    '🚗 Cómo te mueves',
-                    '⚡ Qué tipo de energía usas',
-                    '🍽️ Qué comes y con qué frecuencia',
-                    '🛍️ Qué compras y cuánto desechas'
+                    'Cómo te mueves',
+                    'Qué tipo de energía usas',
+                    'Qué comes y con qué frecuencia',
+                    'Qué compras y cuánto desechas'
                 ],
                 footer: 'Por eso, cambiar pequeños hábitos puede tener más efecto de lo que parece.',
                 type: 'list'

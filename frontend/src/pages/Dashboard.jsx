@@ -37,8 +37,9 @@ export default function Dashboard() {
         }
     };
 
-    // Calculate XP Progress
-    const xpPercentage = profile ? (profile.experience / (profile.level * 1000)) * 100 : 0;
+    // Calculate XP Progress - use dynamic xp_required from profile
+    const xpRequired = profile?.xp_required || (profile?.level * 1000) || 1000;
+    const xpPercentage = profile ? (profile.experience / xpRequired) * 100 : 0;
 
     // Latest footprint logic
     const latestFootprint = history[0]?.total_footprint || profile?.current_footprint || 0;
@@ -67,7 +68,7 @@ export default function Dashboard() {
                                 <div className="xp-bar-container">
                                     <div className="xp-bar-fill" style={{ width: `${Math.min(100, xpPercentage)}%` }}></div>
                                 </div>
-                                <div className="xp-text">{profile?.experience} / {profile?.level * 1000} XP</div>
+                                <div className="xp-text">{profile?.experience || 0} / {xpRequired} XP</div>
                             </div>
                         </div>
                     </div>
@@ -117,7 +118,6 @@ export default function Dashboard() {
                         </div>
                     ) : (
                         <div className="mission-alert-card status-normal">
-                            <div className="alert-icon">✨</div>
                             <div className="alert-content">
                                 <h3>ZONA DE MISIONES</h3>
                                 <p>Todo despejado. Revisa el pool diario para recompensas extra.</p>
@@ -132,7 +132,7 @@ export default function Dashboard() {
                 {/* 4. Heatmap Section */}
                 <div className="chart-section card" style={{ position: 'relative', minHeight: '220px' }}>
                     <div className="section-title">
-                        <span>📅</span> Historial de Misiones (Heatmap)
+                        Historial de Misiones (Heatmap)
                     </div>
 
                     <div style={{ display: 'flex', gap: '3px', overflowX: 'auto', padding: '10px 0', justifyContent: 'center' }}>
@@ -201,13 +201,12 @@ export default function Dashboard() {
                 {/* 5. Recent Activity */}
                 <div className="activity-section card">
                     <div className="section-title">
-                        <span>⚡</span> Actividad Reciente
+                        Actividad Reciente
                     </div>
                     <div className="activity-list">
                         {/* Mock activity for visual completeness if empty history */}
                         {history.length === 0 && (
                             <div className="activity-item">
-                                <div className="activity-icon">🌱</div>
                                 <div className="activity-details">
                                     <div className="activity-text">Bienvenido a EcoHuella</div>
                                     <div className="activity-time">¡Empieza tu viaje hoy!</div>
@@ -217,7 +216,6 @@ export default function Dashboard() {
 
                         {history.slice(0, 5).map((item, i) => (
                             <div key={i} className="activity-item">
-                                <div className="activity-icon">📝</div>
                                 <div className="activity-details">
                                     <div className="activity-text">Huella calculada: {(item.total_footprint / 1000).toFixed(2)}t</div>
                                     <div className="activity-time">
@@ -229,7 +227,6 @@ export default function Dashboard() {
 
                         {profile && (
                             <div className="activity-item">
-                                <div className="activity-icon">🔥</div>
                                 <div className="activity-details">
                                     <div className="activity-text">Racha de {profile.streak_days} días mantenida</div>
                                     <div className="activity-time">Hoy</div>

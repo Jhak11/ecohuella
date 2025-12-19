@@ -83,11 +83,11 @@ export default function Questionnaire() {
 
     // Get category info
     const categoryInfo = {
-        transport: { icon: '🚗', name: 'Transporte', color: '#0288d1' },
-        energy: { icon: '⚡', name: 'Energía', color: '#ff9800' },
-        food: { icon: '🍽️', name: 'Alimentación', color: '#4caf50' },
-        waste: { icon: '♻️', name: 'Residuos', color: '#8d6e63' },
-        water: { icon: '💧', name: 'Agua', color: '#4fc3f7' }
+        transport: {  name: 'Transporte', color: '#0288d1' },
+        energy: { name: 'Energía', color: '#ff9800' },
+        food: {  name: 'Alimentación', color: '#4caf50' },
+        waste: {  name: 'Residuos', color: '#8d6e63' },
+        water: {  name: 'Agua', color: '#4fc3f7' }
     };
 
     const category = categoryInfo[question.category];
@@ -95,7 +95,7 @@ export default function Questionnaire() {
     return (
         <div className="questionnaire-container fade-in">
             <div className="questionnaire-header">
-                <h1>🌱 Calculadora de Huella de Carbono</h1>
+                <h1>Calculadora de Huella de Carbono</h1>
                 <p>Responde las siguientes preguntas para conocer tu impacto ambiental</p>
             </div>
 
@@ -155,7 +155,7 @@ export default function Questionnaire() {
                             onClick={handleSubmit}
                             disabled={!allAnswered || submitting}
                         >
-                            {submitting ? <div className="spinner"></div> : 'Ver Resultados 🎯'}
+                            {submitting ? <div className="spinner"></div> : 'Ver Resultados'}
                         </button>
                     )}
                 </div>

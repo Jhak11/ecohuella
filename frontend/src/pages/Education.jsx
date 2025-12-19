@@ -45,7 +45,7 @@ export default function Education() {
     return (
         <div className="dashboard-container education-container fade-in">
             <div className="education-header">
-                <h1>📚 Educación Ambiental</h1>
+                <h1>Educación Ambiental</h1>
                 <p>Aprende conceptos clave de forma rápida y gana Brotos.</p>
             </div>
 

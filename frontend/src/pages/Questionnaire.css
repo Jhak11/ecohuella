@@ -12,17 +12,18 @@
 
 .questionnaire-header h1 {
     margin-bottom: var(--spacing-sm);
+    color: var(--color-white);
 }
 
 .questionnaire-header p {
-    color: var(--color-gray-700);
+    color: var(--text-secondary);
     font-size: 1.1rem;
 }
 
 .progress-bar-container {
     width: 100%;
     height: 8px;
-    background: var(--color-gray-200);
+    background: rgba(255, 255, 255, 0.1);
     border-radius: var(--radius-full);
     overflow: hidden;
     margin-bottom: var(--spacing-md);
@@ -30,13 +31,14 @@
 
 .progress-bar {
     height: 100%;
-    background: var(--gradient-primary);
+    background: linear-gradient(90deg, var(--color-neon-green), var(--color-cyan));
     transition: width var(--transition-normal);
+    box-shadow: 0 0 10px rgba(0, 255, 135, 0.5);
 }
 
 .question-counter {
     text-align: center;
-    color: var(--color-gray-700);
+    color: var(--text-secondary);
     font-weight: 500;
     margin-bottom: var(--spacing-md);
 }
@@ -44,6 +46,8 @@
 .question-card {
     margin-bottom: var(--spacing-lg);
     position: relative;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .category-badge {
@@ -53,8 +57,9 @@
     padding: var(--spacing-xs) var(--spacing-md);
     border-radius: var(--radius-full);
     color: white;
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: var(--spacing-md);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .category-badge span:first-child {
@@ -63,7 +68,9 @@
 
 .question-text {
     margin-bottom: var(--spacing-lg);
-    color: var(--color-forest);
+    color: var(--color-white);
+    font-size: 1.3rem;
+    line-height: 1.5;
 }
 
 .options-grid {
@@ -75,9 +82,9 @@
 .option-card {
     position: relative;
     padding: var(--spacing-md);
-    border: 2px solid var(--color-gray-300);
+    border: 2px solid rgba(255, 255, 255, 0.2);
     border-radius: var(--radius-md);
-    background: var(--color-white);
+    background: rgba(255, 255, 255, 0.05);
     cursor: pointer;
     transition: all var(--transition-fast);
     text-align: left;
@@ -85,19 +92,21 @@
 }
 
 .option-card:hover {
-    border-color: var(--color-leaf);
+    border-color: var(--color-neon-green);
+    background: rgba(0, 255, 135, 0.1);
     transform: translateX(4px);
 }
 
 .option-card.selected {
-    border-color: var(--color-leaf);
-    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
-    box-shadow: var(--shadow-md);
+    border-color: var(--color-neon-green);
+    background: rgba(0, 255, 135, 0.15);
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.3);
 }
 
 .option-label {
-    font-weight: 500;
-    color: var(--color-gray-900);
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 1.05rem;
 }
 
 .check-icon {
@@ -106,14 +115,15 @@
     right: var(--spacing-sm);
     width: 28px;
     height: 28px;
-    background: var(--color-leaf);
-    color: white;
+    background: var(--color-neon-green);
+    color: var(--text-dark);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: bold;
     animation: fadeIn var(--transition-fast);
+    box-shadow: 0 0 10px rgba(0, 255, 135, 0.5);
 }
 
 .question-navigation {
@@ -127,16 +137,16 @@
 }
 
 .disclaimer {
-    background: var(--color-sky);
+    background: rgba(0, 255, 135, 0.05);
     padding: var(--spacing-md);
     border-radius: var(--radius-md);
-    border-left: 4px solid var(--color-water);
+    border-left: 4px solid var(--color-neon-green);
     font-size: 0.9rem;
-    color: var(--color-gray-700);
+    color: var(--text-secondary);
 }
 
 .disclaimer strong {
-    color: var(--color-forest);
+    color: var(--color-neon-green);
 }
 
 @media (max-width: 768px) {
